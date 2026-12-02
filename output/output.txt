@@ -1,0 +1,101 @@
+
+========== All student records ==========
+101    Aarav Nair           CSE    Sem 7     62.0
+102    Diya Reddy           AIDS   Sem 3     92.0
+103    Vivaan Nair          CIVIL  Sem 3     82.0
+104    Ananya Verma         CSE    Sem 3     50.0
+105    Aditya Reddy         AIDS   Sem 7     83.0
+106    Ishita Sharma        CIVIL  Sem 3     90.0
+107    Kabir Singh          MECH   Sem 3     73.0
+108    Meera Rao            ECE    Sem 3     93.0
+109    Rohan Iyer           MECH   Sem 5     62.0
+110    Saanvi Iyer          AIDS   Sem 5     51.0
+111    Arjun Nair           MECH   Sem 3     67.0
+112    Kavya Menon          CIVIL  Sem 5     96.0
+113    Nikhil Sharma        MECH   Sem 7     52.0
+114    Priya Verma          CSE    Sem 7     63.0
+115    Rahul Rao            ECE    Sem 7     57.0
+116    Sneha Nair           CSE    Sem 7     59.0
+117    Karan Gupta          CSE    Sem 3     51.0
+118    Neha Verma           ECE    Sem 5     98.0
+119    Varun Menon          AIDS   Sem 5     67.0
+120    Pooja Reddy          ECE    Sem 7     88.0
+121    Dev Nair             CIVIL  Sem 7     55.0
+122    Riya Singh           AIDS   Sem 3     74.0
+123    Manav Verma          ECE    Sem 7     89.0
+124    Tanvi Singh          AIDS   Sem 7     65.0
+125    Yash Sharma          AIDS   Sem 3     96.0
+126    Nisha Menon          MECH   Sem 5     49.0
+127    Harsh Reddy          CIVIL  Sem 7     65.0
+128    Anjali Reddy         MECH   Sem 5     86.0
+129    Siddharth Pillai     AIDS   Sem 5     53.0
+130    Lakshmi Reddy        CIVIL  Sem 7     61.0
+131    Gaurav Rao           MECH   Sem 7     70.0
+132    Shreya Menon         AIDS   Sem 3     77.0
+133    Akash Pillai         CSE    Sem 3     52.0
+134    Divya Iyer           AIDS   Sem 7     72.0
+135    Pranav Rao           CSE    Sem 5     69.0
+136    Aditi Rao            MECH   Sem 7     61.0
+137    Mohit Singh          CSE    Sem 7     91.0
+138    Swati Nair           CIVIL  Sem 5     94.0
+139    Vikram Menon         CSE    Sem 5     72.0
+140    Bhavna Iyer          MECH   Sem 3     91.0
+
+========== Students who scored more than 75 ==========
+102    Diya Reddy           AIDS   Sem 3     92.0
+103    Vivaan Nair          CIVIL  Sem 3     82.0
+105    Aditya Reddy         AIDS   Sem 7     83.0
+106    Ishita Sharma        CIVIL  Sem 3     90.0
+108    Meera Rao            ECE    Sem 3     93.0
+112    Kavya Menon          CIVIL  Sem 5     96.0
+118    Neha Verma           ECE    Sem 5     98.0
+120    Pooja Reddy          ECE    Sem 7     88.0
+123    Manav Verma          ECE    Sem 7     89.0
+125    Yash Sharma          AIDS   Sem 3     96.0
+128    Anjali Reddy         MECH   Sem 5     86.0
+132    Shreya Menon         AIDS   Sem 3     77.0
+137    Mohit Singh          CSE    Sem 7     91.0
+138    Swati Nair           CIVIL  Sem 5     94.0
+140    Bhavna Iyer          MECH   Sem 3     91.0
+Count: 15
+
+========== Number of students in each department ==========
+AIDS    10
+CIVIL    7
+CSE      9
+ECE      5
+MECH     9
+
+========== Average marks ==========
+Average marks of all students: 71.95
+
+========== Student with the highest marks ==========
+118    Neha Verma           ECE    Sem 5     98.0
+
+========== Transformations vs actions ==========
+map() returned an RDD, not data: MapPartitionsRDD
+take(3), an action, returned data: Aarav Nair, Diya Reddy, Vivaan Nair
+count(), an action, returned a number: 40
+
+========== Lazy evaluation ==========
+4 transformations defined. Records processed so far: 0
+After collect(). Records processed: 40
+AIDS   highest = 96.0
+CIVIL  highest = 96.0
+CSE    highest = 91.0
+ECE    highest = 98.0
+MECH   highest = 91.0
+
+========== RDD lineage (DAG) ==========
+(4) step4_deptMax ShuffledRDD[13] at reduceByKey at StudentPerformanceAnalysis.scala:75 []
+ +-(4) step3_pairs MapPartitionsRDD[12] at map at StudentPerformanceAnalysis.scala:74 []
+    |  step2_filter MapPartitionsRDD[11] at filter at StudentPerformanceAnalysis.scala:73 []
+    |  step1_map MapPartitionsRDD[10] at map at StudentPerformanceAnalysis.scala:72 []
+    |  studentRDD ParallelCollectionRDD[0] at parallelize at StudentPerformanceAnalysis.scala:34 []
+
+========== Partitions ==========
+Partition 0 -> 10 records: 101, 102, 103, 104, 105, 106, 107, 108, 109, 110
+Partition 1 -> 10 records: 111, 112, 113, 114, 115, 116, 117, 118, 119, 120
+Partition 2 -> 10 records: 121, 122, 123, 124, 125, 126, 127, 128, 129, 130
+Partition 3 -> 10 records: 131, 132, 133, 134, 135, 136, 137, 138, 139, 140
+Master: local[4], default parallelism: 4
